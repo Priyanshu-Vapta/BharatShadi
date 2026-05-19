@@ -38,7 +38,7 @@ export default function HeroSection() {
   return (
     <section>
       {/* ── Hero with background image ── */}
-      <div className="relative w-full min-h-[420px]">
+      <div className="relative w-full">
         {/* BG Image */}
         <img
           src="/hero_bg.png"
@@ -55,27 +55,27 @@ export default function HeroSection() {
         />
 
         {/* Content row */}
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-14 flex flex-col md:flex-row items-center justify-between gap-10">
+        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 py-10 md:py-14 flex flex-col md:flex-row items-center justify-between gap-8">
           {/* ── LEFT: Headline + tagline ── */}
-          <div className="flex-1 w-full max-w-[420px] md:max-w-[520px] lg:max-w-[600px]">
+          <div className="w-full md:flex-1 md:max-w-[520px] lg:max-w-[600px]">
             <h1
               className="font-extrabold uppercase leading-[120%] tracking-tight text-white mb-4"
               style={{
                 fontFamily: "'Gilroy-Regular', 'Nunito', sans-serif",
-                fontSize: "clamp(28px, 4vw, 42px)",
+                fontSize: "clamp(26px, 5vw, 42px)",
               }}
             >
               YOUR SEARCH FOR THE{" "}
               <span className="text-[#E31E52]">PERFECT MATCH</span> ENDS HERE!
             </h1>
-            <p className="font-sans text-[13px] md:text-[14px] text-white/80 leading-[170%] max-w-[280px] sm:max-w-[320px] md:max-w-[340px]">
+            <p className="font-sans text-[13px] md:text-[14px] text-white/80 leading-[170%] max-w-[340px]">
               Best NRI Matrimony service provider across the globe. Join us now
               and find your life partner from thousands of verified profiles.
             </p>
           </div>
 
           {/* ── RIGHT: Register card ── */}
-          <div className="w-full max-w-[320px] shrink-0 rounded-xl border border-white/10 p-7 pb-6 bg-[rgba(20,20,30,0.82)] ">
+          <div className="w-full md:w-auto md:max-w-[320px] md:shrink-0 rounded-xl border border-white/10 p-7 pb-6 bg-[rgba(20,20,30,0.82)]">
             <div>
               <h3
                 className="text-white text-lg font-semibold text-center mb-[18px]"
@@ -115,7 +115,6 @@ export default function HeroSection() {
                     </option>
                   ))}
                 </select>
-                {/* Chevron */}
                 <svg
                   className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"
                   width="14"
@@ -136,13 +135,12 @@ export default function HeroSection() {
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 required
-                className="w-full bg-white text-black border border-white/[0.18] rounded-md py-[9px] px-3  text-[13px] outline-none box-border focus:border-[#E31E52]"
+                className="w-full bg-white text-black border border-white/[0.18] rounded-md py-[9px] px-3 text-[13px] outline-none box-border focus:border-[#E31E52]"
                 style={{ fontFamily: "'Gilroy-Regular', 'Nunito', sans-serif" }}
               />
 
               {/* Mobile row: +91 + number */}
               <div className="flex gap-2 min-w-0">
-                {/* Country code */}
                 <div className="relative shrink-0">
                   <select
                     className="appearance-none bg-white border border-white/[0.18] rounded-md py-[9px] pl-[10px] pr-7 text-black text-[13px] outline-none cursor-pointer w-[72px]"
@@ -160,14 +158,13 @@ export default function HeroSection() {
                     height="12"
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="rgba(255,255,255,0.5)"
+                    stroke="rgba(0,0,0,0.4)"
                     strokeWidth="2"
                   >
                     <polyline points="6 9 12 15 18 9" />
                   </svg>
                 </div>
 
-                {/* Phone number */}
                 <input
                   type="tel"
                   placeholder="Mobile no."
@@ -244,27 +241,27 @@ export default function HeroSection() {
       </div>
 
       {/* ── Stats bar ── */}
-      <div className="relative -translate-y-1/2">
+      {/* On mobile: normal flow, slight negative margin to overlap hero bottom edge */}
+      {/* On desktop: keep the classic -translate-y-1/2 overlap effect */}
+      <div className="md:-translate-y-1/2 -mt-4 md:mt-0">
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
-            {STATS.map((stat, i) => (
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-5">
+            {STATS.map((stat) => (
               <div
                 key={stat.value}
-                className={[
-                  "py-7 px-4 pb-6 text-center bg-white rounded-t-xl shadow-[0px_30px_35px_0px_#D33D530A]",
-                ].join(" ")}
+                className="py-5 md:py-7 px-3 md:px-4 pb-5 md:pb-6 text-center bg-white rounded-t-xl shadow-[0px_30px_35px_0px_#D33D530A]"
               >
                 <div
-                  className="font-bold text-[#151411] leading-none mb-1.5 "
+                  className="font-bold text-[#151411] leading-none mb-1.5"
                   style={{
                     fontFamily: "'Gilroy-Regular', 'Nunito', sans-serif",
-                    fontSize: "clamp(22px, 3vw, 30px)",
+                    fontSize: "clamp(18px, 3vw, 30px)",
                   }}
                 >
                   {stat.value}
                 </div>
                 <div
-                  className="text-[13px] text-[rgba(21,20,17,0.55)]"
+                  className="text-[11px] md:text-[13px] text-[rgba(21,20,17,0.55)]"
                   style={{
                     fontFamily: "'Gilroy-Regular', 'Nunito', sans-serif",
                   }}
